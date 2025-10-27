@@ -883,17 +883,10 @@ def dump_json(
     )
 
 
-def ensure_pickle(
-    key: str,
-    *subkeys: str,
-    url: str,
-    name: Optional[str] = None,
-    force: bool = False,
-    download_kwargs: Optional[Mapping[str, Any]] = None,
-    mode: str = "rb",
-    open_kwargs: Optional[Mapping[str, Any]] = None,
-    pickle_load_kwargs: Optional[Mapping[str, Any]] = None,
-) -> Any:
+def ensure_pickle(key: str, *subkeys: str, url: str, name: Optional[str]=
+    None, force: bool=False, download_kwargs: Optional[Mapping[str, Any]]=
+    None, mode: str='rb', open_kwargs: Optional[Mapping[str, Any]]=None,
+    pickle_load_kwargs: Optional[Mapping[str, Any]]=None) ->Any:
     """Download a pickle file and open with :mod:`pickle`.
 
     :param key: The module name
@@ -914,17 +907,8 @@ def ensure_pickle(
     :param pickle_load_kwargs: Keyword arguments to pass through to :func:`pickle.load`.
     :returns: Any object
     """
-    _module = Module.from_key(key, ensure_exists=True)
-    return _module.ensure_pickle(
-        *subkeys,
-        url=url,
-        name=name,
-        force=force,
-        download_kwargs=download_kwargs,
-        mode=mode,
-        open_kwargs=open_kwargs,
-        pickle_load_kwargs=pickle_load_kwargs,
-    )
+    """TODO: Implement this function"""
+    pass
 
 
 def load_pickle(

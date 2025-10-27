@@ -101,15 +101,9 @@ def _get_cfp(module: str) -> ConfigParser:
     return cfp
 
 
-def get_config(
-    module: str,
-    key: str,
-    *,
-    passthrough: Optional[X] = None,
-    default: Optional[X] = None,
-    dtype: Optional[Type[X]] = None,
-    raise_on_missing: bool = False,
-):
+def get_config(module: str, key: str, *, passthrough: Optional[X]=None,
+    default: Optional[X]=None, dtype: Optional[Type[X]]=None,
+    raise_on_missing: bool=False):
     """Get a configuration value.
 
     :param module: Name of the module (e.g., ``pybel``) to get configuration for
@@ -124,17 +118,32 @@ def get_config(
     :returns: The config value or the default.
     :raises ConfigError: If ``raise_on_missing`` conditions are met
     """
+    # If passthrough is provided, return it immediately
     if passthrough is not None:
         return _cast(passthrough, dtype)
-    rv = os.getenv(f"{module.upper()}_{key.upper()}")
-    if rv is not None:
-        return _cast(rv, dtype)
-    rv = _get_cfp(module).get(module, key, fallback=None)
-    if rv is None:
-        if default is None and raise_on_missing:
-            raise ConfigError(module=module, key=key)
-        return default
-    return _cast(rv, dtype)
+    
+    # Check environment variable first
+    env_var = f"{module.upper()}_{key.upper()}"
+    env_value = os.getenv(env_var)
+    if env_value is not None:
+        return _cast(env_value, dtype)
+    
+    # Check configuration files
+    cfp = _get_cfp(module)
+    if cfp.has_section(module) and cfp.has_option(module, key):
+        config_value = cfp.get(module, key)
+        return _cast(config_value, dtype)
+    
+    # If no value found and we have a default, return it
+    if default is not None:
+        return _cast(default, dtype)
+    
+    # If raise_on_missing is True and no value/default found, raise error
+    if raise_on_missing:
+        raise ConfigError(module, key)
+    
+    # Return None if nothing found and raise_on_missing is False
+    return None
 
 
 def _cast(rv, dtype):
