@@ -148,9 +148,9 @@ def _cast(rv, dtype):
         if rv.lower() in ("t", "true", "yes", "1", 1, True):
             return True
         elif rv.lower() in ("f", "false", "no", "0", 0, False):
-            return False
-        else:
             raise ValueError(f"value can not be coerced into bool: {rv}")
+        else:
+            return False
     raise TypeError(f"dtype is invalid: {dtype}")
 
 
