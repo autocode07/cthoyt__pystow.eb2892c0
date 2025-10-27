@@ -164,10 +164,6 @@ def write_config(module: str, key: str, value: str) -> None:
     _get_cfp.cache_clear()
     cfp = ConfigParser()
 
-    # If there's a multi-part module such as "zenodo:sandbox",
-    # then write to zenodo.ini with section [zenodo:sandbox]
-    fname = module.split(":", 1)[0] if ":" in module else module
-
     path = get_home().joinpath(fname).with_suffix(".ini")
     cfp.read(path)
 
